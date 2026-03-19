@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexxySMM - Premium SMM Panel India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a463f5;
+            --accent: #00cec9;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --success: #00b894;
+            --danger: #d63031;
+            --warning: #fdcb6e;
+            --info: #0984e3;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #fff, #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .user-balance {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .welcome-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h1 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            color: #666;
+        }
+
+        .add-funds {
+            background: linear-gradient(135deg, var(--success), #00b894);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-info p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dashboard-tab {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-tab:hover,
+        .dashboard-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+
+        .orders-table {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            background: #f1f1f1;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-processing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-pending {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .action-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .service-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-header i {
+            font-size: 1.5rem;
+        }
+
+        .service-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .service-body {
+            padding: 1.5rem;
+        }
+
+        .service-details {
+            margin-bottom: 1rem;
+        }
+
+        .service-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .service-detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .service-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px dashed #eee;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price small {
+            font-size: 0.8rem;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .order-btn {
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Order Section */
+        .order-section {
+            padding: 3rem 0;
+        }
+
+        .order-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .order-form {
+            padding-right: 2rem;
+            border-right: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: right;
+            margin-top: 1rem;
+        }
+
+        .order-items {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+        }
+
+        .upi-info {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .upi-id {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+        }
+
+        /* Add Funds Page */
+        .add-funds-page {
+            padding: 3rem 0;
+        }
+
+        .funds-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .funds-container h1 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .funds-container .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .balance-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .balance-card .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .funds-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .fund-option {
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fund-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .fund-option.selected {
+            border-color: var(--primary);
+            background: #f0f0ff;
+        }
+
+        .fund-option .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .fund-option .bonus {
+            font-size: 0.9rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .fund-option .popular {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--warning);
+            color: white;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg) translate(20px, -10px);
+            width: 100px;
+            text-align: center;
+        }
+
+        .payment-methods {
+            margin: 2rem 0;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover,
+        .payment-method.selected {
+            border-color: var(--primary);
+            background: #f0f0ff;
+        }
+
+        .payment-method i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .payment-method .method-name {
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .payment-method .method-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .qr-code .upi-id {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .transaction-history {
+            margin-top: 2rem;
+        }
+
+        .transaction-history h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .transaction-item .date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .transaction-item .amount {
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .transaction-item .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 2rem;
+            background: #d4edda;
+            border-radius: 10px;
+            color: #155724;
+            margin: 1rem 0;
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+            .order-form {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(0,0,0,0.9);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            nav.active {
+                left: 0;
+            }
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .funds-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Public Header -->
+    <header id="publicHeader">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>NexxySMM</span>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" class="active" onclick="showHome()">Home</a></li>
+                    <li><a href="#services" onclick="showServices()">Services</a></li>
+                    <li><a href="#order" onclick="showOrder()">Order</a></li>
+                    <li><a href="#" onclick="showAddFunds()">Add Funds</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="registerBtn">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Header -->
+    <header id="dashboardHeader" style="display: none;">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>NexxySMM</span>
+            </div>
+            <div class="menu-toggle" id="dashboardMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="dashboardNav">
+                <ul>
+                    <li><a href="#" onclick="showDashboard()">Dashboard</a></li>
+                    <li><a href="#" onclick="showServices()">Services</a></li>
+                    <li><a href="#" onclick="showNewOrder()" class="active">New Order</a></li>
+                    <li><a href="#" onclick="showAddFunds()">Add Funds</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <span class="user-balance">₹<span id="userBalance">1,250.00</span></span>
+                <div class="user-avatar" id="userAvatar">JD</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div id="mainContent">
+        <!-- Home/Public Content -->
+        <div id="homeContent">
+            <section class="hero">
+                <div class="container">
+                    <h1>Premium SMM Panel India</h1>
+                    <p>1000+ Services • 30% Margin Included • Instant Delivery • UPI Payment</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Services Content -->
+        <div id="servicesContent" style="display: none;">
+            <section class="services">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Our Services</h2>
+                        <p>All prices include 30% margin</p>
+                    </div>
+
+                    <div class="category-tabs" id="categoryTabs">
+                        <button class="category-tab active" data-category="all">All</button>
+                        <button class="category-tab" data-category="facebook">Facebook</button>
+                        <button class="category-tab" data-category="instagram">Instagram</button>
+                        <button class="category-tab" data-category="youtube">YouTube</button>
+                        <button class="category-tab" data-category="telegram">Telegram</button>
+                        <button class="category-tab" data-category="twitter">Twitter</button>
+                        <button class="category-tab" data-category="tiktok">TikTok</button>
+                    </div>
+
+                    <div class="services-grid" id="servicesGrid"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Order Content -->
+        <div id="orderContent" style="display: none;">
+            <section class="order-section">
+                <div class="container">
+                    <div class="order-container">
+                        <div class="order-form">
+                            <h2 style="margin-bottom: 1.5rem; color: #333;">Place Your Order</h2>
+                            <form id="orderForm" action="https://formspree.io/f/mjgalvgb" method="POST">
+                                <input type="hidden" name="_subject" value="New SMM Order Received - NexxySMM">
+                                <input type="hidden" name="_replyto" id="replyto" value="">
+                                <input type="hidden" name="_format" value="plain">
+                                
+                                <div class="form-group">
+                                    <label>Select Service</label>
+                                    <select name="service_name" id="serviceSelect" class="form-control" required onchange="updateOrderSummary()">
+                                        <option value="">Choose a service...</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Service ID</label>
+                                    <input type="text" name="service_id" id="serviceId" class="form-control" readonly>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Quantity</label>
+                                    <input type="number" name="quantity" id="quantity" class="form-control" min="1" value="1000" required oninput="updateOrderSummary()">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Price per 1K (₹)</label>
+                                    <input type="text" name="price_per_k" id="pricePerK" class="form-control" readonly>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Profile/Post Link</label>
+                                    <input type="url" name="link" id="link" class="form-control" placeholder="https://..." required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Your Email</label>
+                                    <input type="email" name="email" id="email" class="form-control" placeholder="your@email.com" required onchange="document.getElementById('replyto').value = this.value">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Your UPI ID (for verification)</label>
+                                    <input type="text" name="upi_id" id="upiId" class="form-control" placeholder="yourname@okhdfcbank">
+                                </div>
+
+                                <!-- Hidden fields for order summary -->
+                                <input type="hidden" name="subtotal" id="hiddenSubtotal" value="">
+                                <input type="hidden" name="gst" id="hiddenGST" value="">
+                                <input type="hidden" name="total_amount" id="hiddenTotal" value="">
+                                <input type="hidden" name="order_date" id="orderDate" value="">
+                                <input type="hidden" name="order_status" value="Pending Payment">
+
+                                <div class="upi-info">
+                                    <p style="font-weight: 600;">📱 Pay to this UPI ID:</p>
+                                    <div class="upi-id">shamio@fam</div>
+                                    <p style="font-size: 0.9rem;">After payment, submit the form. We'll verify and start your order.</p>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Submit Order</button>
+                            </form>
+                        </div>
+                        
+                        <div class="order-summary">
+                            <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+                            <div class="order-items" id="orderItemsList">
+                                <!-- Order items will be displayed here -->
+                            </div>
+                            <div class="summary-item">
+                                <span>Subtotal:</span>
+                                <span id="summarySubtotal">₹0.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>GST (18%):</span>
+                                <span id="summaryGST">₹0.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total:</span>
+                                <span id="summaryTotal" class="summary-total">₹0.00</span>
+                            </div>
+                            
+                            <div style="margin-top: 2rem; padding: 1rem; background: #e8f5e9; border-radius: 10px;">
+                                <p><i class="fas fa-check-circle" style="color: var(--success);"></i> You'll receive order confirmation via email</p>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Order ID will be generated after submission</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboardContent" style="display: none;">
+            <section class="dashboard">
+                <div class="container">
+                    <div class="welcome-card">
+                        <div class="welcome-text">
+                            <h1>Welcome back, John!</h1>
+                            <p>Your last login was 2 hours ago • 3 orders in progress</p>
+                        </div>
+                        <a href="#" onclick="showAddFunds()" class="add-funds">
+                            <i class="fas fa-plus-circle"></i> Add Funds
+                        </a>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Available Balance</h3>
+                                <p>₹1,250.00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Orders</h3>
+                                <p>47</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Completed</h3>
+                                <p>42</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>In Progress</h3>
+                                <p>5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-tabs">
+                        <button class="dashboard-tab active" onclick="showRecentOrders()">Recent Orders</button>
+                        <button class="dashboard-tab" onclick="showOrderHistory()">Order History</button>
+                        <button class="dashboard-tab" onclick="showProfile()">Profile Settings</button>
+                    </div>
+
+                    <div id="recentOrders" class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Service</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-001</td>
+                                    <td>Instagram Followers (Indian)</td>
+                                    <td>1,000</td>
+                                    <td>₹86.00</td>
+                                    <td>2024-01-15</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td><button class="action-btn" onclick="viewOrder('ORD-001')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-002</td>
+                                    <td>Instagram Likes (Indian)</td>
+                                    <td>500</td>
+                                    <td>₹6.50</td>
+                                    <td>2024-01-15</td>
+                                    <td><span class="status-badge status-processing">Processing</span></td>
+                                    <td><button class="action-btn" onclick="viewOrder('ORD-002')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-003</td>
+                                    <td>YouTube Watch Time</td>
+                                    <td>1,000 Hours</td>
+                                    <td>₹602.00</td>
+                                    <td>2024-01-14</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="action-btn" onclick="viewOrder('ORD-003')">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="orderHistory" class="orders-table" style="display: none;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Service</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-004</td>
+                                    <td>Facebook Post Likes</td>
+                                    <td>2,000</td>
+                                    <td>₹1,324.00</td>
+                                    <td>2024-01-13</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-005</td>
+                                    <td>Telegram Members</td>
+                                    <td>500</td>
+                                    <td>₹13.86</td>
+                                    <td>2024-01-12</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="profileSettings" style="display: none; background: white; border-radius: 15px; padding: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Profile Settings</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" value="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" class="form-control" value="+91 9876543210">
+                            </div>
+                            <div class="form-group">
+                                <label>Default UPI ID</label>
+                                <input type="text" class="form-control" value="john@okhdfcbank">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Add Funds Page -->
+        <div id="addFundsContent" style="display: none;">
+            <section class="add-funds-page">
+                <div class="container">
+                    <div class="funds-container">
+                        <h1>Add Funds to Wallet</h1>
+                        <p class="subtitle">Choose an amount and payment method</p>
+
+                        <div class="balance-card">
+                            <h3>Current Balance</h3>
+                            <div class="amount">₹1,250.00</div>
+                        </div>
+
+                        <div class="funds-options">
+                            <div class="fund-option" onclick="selectFundOption(500)">
+                                <div class="amount">₹500</div>
+                                <div class="bonus">+ ₹0 Bonus</div>
+                            </div>
+                            <div class="fund-option" onclick="selectFundOption(1000)">
+                                <div class="amount">₹1,000</div>
+                                <div class="bonus">+ ₹50 Bonus</div>
+                                <div class="popular">Popular</div>
+                            </div>
+                            <div class="fund-option" onclick="selectFundOption(2000)">
+                                <div class="amount">₹2,000</div>
+                                <div class="bonus">+ ₹150 Bonus</div>
+                            </div>
+                            <div class="fund-option" onclick="selectFundOption(5000)">
+                                <div class="amount">₹5,000</div>
+                                <div class="bonus">+ ₹500 Bonus</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Or Enter Custom Amount</label>
+                            <input type="number" id="customAmount" class="form-control" placeholder="Enter amount (min ₹100)" min="100" step="100">
+                        </div>
+
+                        <h3 style="margin: 2rem 0 1rem;">Select Payment Method</h3>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div>
+                                    <div class="method-name">UPI Payment</div>
+                                    <div class="method-desc">Pay via any UPI app</div>
+                                </div>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('qr')">
+                                <i class="fas fa-qrcode"></i>
+                                <div>
+                                    <div class="method-name">QR Code</div>
+                                    <div class="method-desc">Scan and pay</div>
+                                </div>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('bank')">
+                                <i class="fas fa-university"></i>
+                                <div>
+                                    <div class="method-name">Bank Transfer</div>
+                                    <div class="method-desc">NEFT/IMPS/RTGS</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="paymentDetails" style="display: none;">
+                            <div class="qr-code" id="qrPayment" style="display: none;">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=shamio@fam" alt="UPI QR Code">
+                                <div class="upi-id">shamio@fam</div>
+                                <p style="margin-top: 1rem;">Scan this QR code with any UPI app</p>
+                            </div>
+
+                            <div id="upiPayment" style="display: none;">
+                                <div class="upi-info">
+                                    <p style="font-weight: 600;">Pay to this UPI ID:</p>
+                                    <div class="upi-id">shamio@fam</div>
+                                    <p>Open your UPI app and pay to this ID</p>
+                                </div>
+                            </div>
+
+                            <div id="bankPayment" style="display: none;">
+                                <div class="upi-info">
+                                    <p><strong>Bank Details:</strong></p>
+                                    <p>Account Name: NexxySMM Pvt Ltd</p>
+                                    <p>Account No: 12345678901</p>
+                                    <p>IFSC Code: SBIN0012345</p>
+                                    <p>Bank: State Bank of India</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label>Transaction ID (UTI)</label>
+                                <input type="text" id="transactionId" class="form-control" placeholder="Enter transaction ID after payment">
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="confirmAddFunds()">Confirm Payment</button>
+                        </div>
+
+                        <div class="transaction-history">
+                            <h3>Recent Transactions</h3>
+                            <div class="transaction-item">
+                                <div>
+                                    <div class="date">2024-01-15</div>
+                                    <div>Added via UPI</div>
+                                </div>
+                                <div>
+                                    <span class="amount">+₹1,000</span>
+                                    <span class="status" style="margin-left: 1rem;">Completed</span>
+                                </div>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <div class="date">2024-01-10</div>
+                                    <div>Added via QR</div>
+                                </div>
+                                <div>
+                                    <span class="amount">+₹500</span>
+                                    <span class="status" style="margin-left: 1rem;">Completed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="orderSuccessModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="document.getElementById('orderSuccessModal').classList.remove('active')">&times;</span>
+            <div class="success-message">
+                <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                <h2>Order Submitted Successfully!</h2>
+                <p>Your order details have been sent to your email.</p>
+                <p style="margin-top: 1rem;">Order ID: <strong id="generatedOrderId">#ORD-</strong></p>
+                <p>Please pay to UPI ID: <strong>shamio@fam</strong></p>
+                <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="document.getElementById('orderSuccessModal').classList.remove('active')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>NexxySMM</h3>
+                <p>Premium SMM panel with 1000+ services. Best prices in India with instant delivery.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" onclick="showHome()">Home</a></li>
+                    <li><a href="#" onclick="showServices()">Services</a></li>
+                    <li><a href="#" onclick="showOrder()">Order Now</a></li>
+                    <li><a href="#" onclick="showAddFunds()">Add Funds</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@nexxysmm.com</li>
+                    <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fas fa-qrcode"></i> UPI: shamio@fam</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 NexxySMM. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLogin">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;">Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeRegister">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;">Create New Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="registerConfirm" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Service data with 30% margin
+        const services = [
+            { id: 21024, name: "Facebook Group Members [Max 3K] | USA 🇺🇸 - With Insights | 30 Days ♻️", category: "facebook", price: 606.54 * 1.3, min: 10, max: 2500 },
+            { id: 21025, name: "Facebook Followers [Max 1K] | USA 🇺🇸 - With Insights | 30 Days ♻️", category: "facebook", price: 727.84 * 1.3, min: 10, max: 1000 },
+            { id: 21026, name: "Facebook Post Reactions [Likes 👍] [Max 10K] | USA 🇺🇸", category: "facebook", price: 509.49 * 1.3, min: 10, max: 10000 },
+            { id: 21044, name: "Instagram Followers [Max 100K] | 100% Old Accounts | No Refill", category: "instagram", price: 26.69 * 1.3, min: 100, max: 100000 },
+            { id: 20716, name: "Instagram Likes [India 🇮🇳] [Max 1M] | No Refill", category: "instagram", price: 9.76 * 1.3, min: 50, max: 1000000 },
+            { id: 20580, name: "Instagram Reels Views + Random Overflow ⚡️", category: "instagram", price: 0.14 * 1.3, min: 50, max: 50000000 },
+            { id: 20998, name: "🇮🇳 Instagram South Indian Followers | Lifetime ♻️", category: "instagram", price: 66.20 * 1.3, min: 50, max: 200000 },
+            { id: 21022, name: "⭐ YouTube WatchTime [60 Min Video] | 30 Days ♻️ | 1000 = 1000 Hours", category: "youtube", price: 463.34 * 1.3, min: 100, max: 4000 },
+            { id: 21023, name: "⭐ YouTube WatchTime [60 Min Video] | Lifetime ♻️ | 1000 = 1000 Hours", category: "youtube", price: 695.01 * 1.3, min: 100, max: 4000 },
+            { id: 20714, name: "Telegram Members [Max 10K] | HQ Accounts | 30 Days ♻️", category: "telegram", price: 22.12 * 1.3, min: 500, max: 10000 },
+            { id: 20704, name: "Telegram Members [Max 1M] | HQ Accounts | 30 Days ♻️", category: "telegram", price: 30.72 * 1.3, min: 10, max: 1000000 },
+            { id: 20792, name: "Twitter Tweet Views [Max 100M] | Single Tweets", category: "twitter", price: 0.36 * 1.3, min: 100, max: 100000000 },
+            { id: 20944, name: "TikTok Video Views [Max Unlimited] | No Refill", category: "tiktok", price: 0.38 * 1.3, min: 100, max: 2147483647 }
+        ];
+
+        // Round prices
+        services.forEach(s => s.price = Math.round(s.price * 100) / 100);
+
+        // Navigation Functions
+        function showHome() {
+            document.querySelectorAll('#mainContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById('homeContent').style.display = 'block';
+        }
+
+        function showServices() {
+            document.querySelectorAll('#mainContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById('servicesContent').style.display = 'block';
+            renderServices('all');
+        }
+
+        function showOrder() {
+            document.querySelectorAll('#mainContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById('orderContent').style.display = 'block';
+            populateServiceSelect();
+            updateOrderSummary();
+        }
+
+        function showDashboard() {
+            document.querySelectorAll('#mainContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById('dashboardContent').style.display = 'block';
+        }
+
+        function showAddFunds() {
+            document.querySelectorAll('#mainContent > div').forEach(div => div.style.display = 'none');
+            document.getElementById('addFundsContent').style.display = 'block';
+        }
+
+        // New Order button function
+        function showNewOrder() {
+            showOrder();
+            // Update active state in navigation
+            document.querySelectorAll('#dashboardNav ul li a').forEach(a => a.classList.remove('active'));
+            document.querySelector('#dashboardNav ul li a[onclick="showNewOrder()"]').classList.add('active');
+        }
+
+        // Render services grid
+        function renderServices(category) {
+            const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+            
+            const filtered = category === 'all' ? services : services.filter(s => s.category === category);
+            
+            grid.innerHTML = filtered.map(service => `
+                <div class="service-card">
+                    <div class="service-header">
+                        <i class="fab fa-${service.category}"></i>
+                        <h3>${service.name.substring(0, 60)}${service.name.length > 60 ? '...' : ''}</h3>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-details">
+                            <div class="service-detail">
+                                <span class="detail-label">Min Order:</span>
+                                <span class="detail-value">${service.min.toLocaleString()}</span>
+                            </div>
+                            <div class="service-detail">
+                                <span class="detail-label">Max Order:</span>
+                                <span class="detail-value">${service.max.toLocaleString()}</span>
+                            </div>
+                            <div class="service-detail">
+                                <span class="detail-label">Price per 1K:</span>
+                                <span class="detail-value">₹${service.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div class="service-price-row">
+                            <span class="price">₹${service.price.toFixed(2)}<small>/1K</small></span>
+                            <button class="order-btn" onclick="quickOrder(${service.id})">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Quick order from services page
+        function quickOrder(serviceId) {
+            showOrder();
+            const select = document.getElementById('serviceSelect');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value == serviceId) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            updateOrderSummary();
+        }
+
+        // Populate service select dropdown
+        function populateServiceSelect() {
+            const select = document.getElementById('serviceSelect');
+            if (!select) return;
+            
+            select.innerHTML = '<option value="">Choose a service...</option>';
+            
+            services.forEach(service => {
+                const option = document.createElement('option');
+                option.value = service.id;
+                option.textContent = `${service.name.substring(0, 60)}... - ₹${service.price.toFixed(2)}/1K`;
+                option.dataset.price = service.price;
+                option.dataset.name = service.name;
+                select.appendChild(option);
+            });
+        }
+
+        // Update order summary and form fields
+        function updateOrderSummary() {
+            const select = document.getElementById('serviceSelect');
+            const quantity = parseInt(document.getElementById('quantity').value) || 1000;
+            const itemsList = document.getElementById('orderItemsList');
+            
+            if (!select || !select.value) {
+                itemsList.innerHTML = '<p>Select a service to see order summary</p>';
+                document.getElementById('summarySubtotal').textContent = '₹0.00';
+                document.getElementById('summaryGST').textContent = '₹0.00';
+                document.getElementById('summaryTotal').textContent = '₹0.00';
+                return;
+            }
+            
+            const selectedOption = select.options[select.selectedIndex];
+            const price = parseFloat(selectedOption.dataset.price);
+            const serviceName = selectedOption.dataset.name;
+            const serviceId = select.value;
+            
+            // Calculate amounts
+            const subtotal = (price * quantity / 1000);
+            const gst = subtotal * 0.18;
+            const total = subtotal + gst;
+            
+            // Update display
+            itemsList.innerHTML = `
+                <div class="order-item">
+                    <span>${serviceName.substring(0, 40)}...</span>
+                    <span>${quantity.toLocaleString()}</span>
+                </div>
+            `;
+            
+            document.getElementById('summarySubtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('summaryGST').textContent = `₹${gst.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `₹${total.toFixed(2)}`;
+            
+            // Update form fields
+            document.getElementById('serviceId').value = serviceId;
+            document.getElementById('pricePerK').value = `₹${price.toFixed(2)}`;
+            document.getElementById('hiddenSubtotal').value = subtotal.toFixed(2);
+            document.getElementById('hiddenGST').value = gst.toFixed(2);
+            document.getElementById('hiddenTotal').value = total.toFixed(2);
+            
+            // Set order date
+            const now = new Date();
+            document.getElementById('orderDate').value = now.toISOString();
+        }
+
+        // Category tabs
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderServices(tab.dataset.category);
+            });
+        });
+
+        // Login state
+        let isLoggedIn = false;
+
+        function showDashboard() {
+            document.getElementById('publicHeader').style.display = 'none';
+            document.getElementById('dashboardHeader').style.display = 'block';
+            document.getElementById('homeContent').style.display = 'none';
+            document.getElementById('servicesContent').style.display = 'none';
+            document.getElementById('orderContent').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            document.getElementById('addFundsContent').style.display = 'none';
+            isLoggedIn = true;
+        }
+
+        // Modal functionality
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeRegister = document.getElementById('closeRegister');
+
+        if (loginBtn) loginBtn.addEventListener('click', () => loginModal.classList.add('active'));
+        if (registerBtn) registerBtn.addEventListener('click', () => registerModal.classList.add('active'));
+        if (closeLogin) closeLogin.addEventListener('click', () => loginModal.classList.remove('active'));
+        if (closeRegister) closeRegister.addEventListener('click', () => registerModal.classList.remove('active'));
+
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.classList.remove('active');
+            if (e.target === registerModal) registerModal.classList.remove('active');
+        });
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login successful! Welcome to your dashboard.');
+            loginModal.classList.remove('active');
+            showDashboard();
+        });
+
+        // Register form
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Registration successful! Please login.');
+            registerModal.classList.remove('active');
+            loginModal.classList.add('active');
+        });
+
+        // Profile form
+        document.getElementById('profileForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Profile updated successfully!');
+        });
+
+        // Order form submission with Formspree
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            // Generate order ID
+            const orderId = '#ORD-' + Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    document.getElementById('generatedOrderId').textContent = orderId;
+                    document.getElementById('orderSuccessModal').classList.add('active');
+                    form.reset();
+                    updateOrderSummary();
+                } else {
+                    alert('There was an error submitting your order. Please try again.');
+                }
+            } catch (error) {
+                alert('Network error. Please check your connection and try again.');
+            }
+        });
+
+        // Add Funds functions
+        let selectedAmount = 0;
+        let selectedPaymentMethod = '';
+
+        function selectFundOption(amount) {
+            selectedAmount = amount;
+            document.querySelectorAll('.fund-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('paymentDetails').style.display = 'block';
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            document.getElementById('qrPayment').style.display = method === 'qr' ? 'block' : 'none';
+            document.getElementById('upiPayment').style.display = method === 'upi' ? 'block' : 'none';
+            document.getElementById('bankPayment').style.display = method === 'bank' ? 'block' : 'none';
+        }
+
+        function confirmAddFunds() {
+            const customAmount = document.getElementById('customAmount').value;
+            const amount = customAmount || selectedAmount;
+            const transactionId = document.getElementById('transactionId').value;
+            
+            if (!amount) {
+                alert('Please select or enter an amount');
+                return;
+            }
+            
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            if (!transactionId) {
+                alert('Please enter the transaction ID');
+                return;
+            }
+            
+            alert(`Payment of ₹${amount} confirmed!\nTransaction ID: ${transactionId}\n\nFunds will be added to your wallet within 5 minutes.`);
+            
+            // Reset form
+            document.querySelectorAll('.fund-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            document.getElementById('paymentDetails').style.display = 'none';
+            document.getElementById('customAmount').value = '';
+            document.getElementById('transactionId').value = '';
+        }
+
+        // Dashboard tabs
+        function showRecentOrders() {
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('recentOrders').style.display = 'block';
+            document.getElementById('orderHistory').style.display = 'none';
+            document.getElementById('profileSettings').style.display = 'none';
+        }
+
+        function showOrderHistory() {
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('recentOrders').style.display = 'none';
+            document.getElementById('orderHistory').style.display = 'block';
+            document.getElementById('profileSettings').style.display = 'none';
+        }
+
+        function showProfile() {
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('recentOrders').style.display = 'none';
+            document.getElementById('orderHistory').style.display = 'none';
+            document.getElementById('profileSettings').style.display = 'block';
+        }
+
+        function viewOrder(orderId) {
+            alert(`Viewing order ${orderId}\n\nOrder details would be shown here.`);
+        }
+
+        // Mobile menu
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        document.getElementById('dashboardMenuToggle')?.addEventListener('click', () => {
+            document.getElementById('dashboardNav').classList.toggle('active');
+        });
+
+        // Initialize
+        showHome();
+        renderServices('all');
+        populateServiceSelect();
+        updateOrderSummary();
+    </script>
+</body>
+</html>
